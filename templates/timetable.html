@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Timetable</title>
+</head>
+<body>
+<h1>Exam Timetable</h1>
+<ul>
+{% for exam in exams %}
+    <li>{{ exam.subject }} - {{ exam.date }} {{ exam.time }} - {{ exam.hall }}</li>
+{% endfor %}
+</ul>
+<a href="/">Back</a>
+</body>
+</html>

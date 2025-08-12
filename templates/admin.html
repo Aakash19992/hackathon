@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+</head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<body>
+<h1>Admin Panel - Add Exam</h1>
+<form method="POST">
+    Subject: <input type="text" name="subject"><br>
+    Date: <input type="date" name="date"><br>
+    Time: <input type="time" name="time"><br>
+    Hall: <input type="text" name="hall"><br>
+    <button type="submit">Add Exam</button>
+</form>
+<h2>Existing Exams</h2>
+<ul>
+{% for exam in exams %}
+    <li>{{ exam.subject }} - {{ exam.date }} {{ exam.time }} - {{ exam.hall }} 
+    | <a href="{{ url_for('hall_ticket', exam_id=exam._id) }}">Hall Ticket</a></li>
+{% endfor %}
+</ul>
+</body>
+</html>
